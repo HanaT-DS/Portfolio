@@ -1,0 +1,1386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Hana Talbi · Data Scientist | Candidature MS ENSAI</title>
+<meta name="description" content="Portfolio de Hana Talbi, Data Scientist, candidate au Mastère Spécialisé Science des données pour la Connaissance Client, ENSAI 2026." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  /* ============ RESET & VARIABLES ============ */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --bg: #0a0e1a;
+    --bg-2: #0f1424;
+    --bg-3: #141a2e;
+    --surface: #161c30;
+    --surface-hover: #1c2440;
+    --border: rgba(255,255,255,0.08);
+    --border-strong: rgba(255,255,255,0.16);
+    --text: #ecf0fa;
+    --text-dim: #a8b2c8;
+    --text-muted: #7d8aa3;
+    --accent: #d4af37;          /* gold */
+    --accent-2: #5eead4;        /* teal */
+    --accent-soft: rgba(212, 175, 55, 0.12);
+    --teal-soft: rgba(94, 234, 212, 0.10);
+    --shadow: 0 20px 60px rgba(0,0,0,0.4);
+    --radius: 14px;
+    --max: 1200px;
+    --nav-h: 70px;
+  }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed; inset: 0;
+    background:
+      radial-gradient(ellipse 80% 50% at 20% 0%, rgba(94,234,212,0.06), transparent 50%),
+      radial-gradient(ellipse 60% 50% at 80% 100%, rgba(212,175,55,0.05), transparent 50%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  h1, h2, h3, h4 { font-family: 'Sora', sans-serif; font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; display: block; }
+
+  /* ============ SCROLL PROGRESS ============ */
+  .scroll-progress {
+    position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    z-index: 1000; transition: width 0.1s ease;
+    box-shadow: 0 0 10px rgba(212,175,55,0.5);
+  }
+
+  /* ============ NAVBAR ============ */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: var(--nav-h);
+    background: rgba(10, 14, 26, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    transition: all 0.3s ease;
+  }
+  .nav-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    height: 100%;
+    padding: 0 2rem;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .logo {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .logo-mark {
+    width: 34px; height: 34px;
+    border-radius: 9px;
+    background: linear-gradient(135deg, var(--accent), #b8941f);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--bg); font-weight: 800; font-size: 0.82rem;
+    box-shadow: 0 4px 14px rgba(212,175,55,0.35);
+    letter-spacing: -0.02em;
+  }
+  .nav-links {
+    display: flex; gap: 2.2rem; list-style: none;
+    font-size: 0.92rem; font-weight: 500;
+  }
+  .nav-links a {
+    color: var(--text-dim);
+    transition: color 0.2s ease;
+    position: relative;
+  }
+  .nav-links a:hover { color: var(--text); }
+  .nav-links a::after {
+    content: ""; position: absolute; bottom: -6px; left: 0;
+    width: 0; height: 2px; background: var(--accent);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover::after { width: 100%; }
+  .nav-cta {
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .btn-present {
+    background: transparent;
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    padding: 0.55rem 1.1rem;
+    border-radius: 8px;
+    font-family: inherit; font-size: 0.85rem; font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-present:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: var(--accent-soft);
+  }
+
+  /* Presentation mode */
+  body.present-mode .nav { transform: translateY(-100%); }
+  body.present-mode { font-size: 1.15rem; }
+  body.present-mode .hero h1 { font-size: clamp(3.5rem, 7vw, 6rem); }
+  body.present-mode .section { padding-top: 5rem; }
+  body.present-mode .exit-present {
+    position: fixed; top: 1rem; right: 1rem; z-index: 200;
+    background: var(--accent); color: var(--bg);
+    border: none; padding: 0.6rem 1rem; border-radius: 8px;
+    font-weight: 600; cursor: pointer; font-family: inherit;
+  }
+  .exit-present { display: none; }
+  body.present-mode .exit-present { display: block; }
+
+  /* ============ LAYOUT ============ */
+  .section {
+    position: relative; z-index: 1;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: 6rem 2rem;
+    scroll-margin-top: var(--nav-h);
+  }
+  .why-section { scroll-margin-top: var(--nav-h); }
+  .section-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.9rem;
+    font-family: 'Sora', sans-serif;
+    font-size: 1.9rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--text);
+    margin-bottom: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    text-transform: none;
+  }
+  .section-label::before {
+    content: "";
+    width: 36px;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 2px;
+  }
+  .section-title {
+    font-size: clamp(2rem, 4vw, 2.8rem);
+    margin-bottom: 1rem;
+  }
+  .section-subtitle {
+    color: var(--text-dim);
+    font-size: 1.05rem;
+    max-width: 640px;
+    margin-bottom: 3.5rem;
+  }
+  .section-head {
+    margin-bottom: 3rem;
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .section-hint {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    font-style: italic;
+  }
+
+  /* ============ HERO ============ */
+  .hero {
+    min-height: 100vh;
+    display: flex; align-items: center;
+    position: relative; z-index: 1;
+    max-width: var(--max);
+    margin: 0 auto;
+    padding: var(--nav-h) 2rem 2rem;
+  }
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 4rem;
+    align-items: center;
+    width: 100%;
+  }
+  .hero-content { opacity: 0; transform: translateY(20px); animation: fadeUp 1s 0.2s ease forwards; }
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    font-size: 0.82rem;
+    color: var(--accent-2);
+    background: var(--teal-soft);
+    border: 1px solid rgba(94,234,212,0.2);
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    margin-bottom: 1.5rem;
+    font-weight: 500;
+  }
+  .hero-tag .dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: var(--accent-2);
+    box-shadow: 0 0 8px var(--accent-2);
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  .hero h1 {
+    font-size: clamp(2.8rem, 5.5vw, 4.8rem);
+    line-height: 1.05;
+    margin-bottom: 1.2rem;
+  }
+  .hero h1 .accent {
+    background: linear-gradient(135deg, var(--accent) 0%, #f4d97a 50%, var(--accent) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .hero-title {
+    font-size: 1.3rem;
+    color: var(--text);
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+  }
+  .hero-sub {
+    color: var(--text-dim);
+    font-size: 1.02rem;
+    margin-bottom: 2.2rem;
+    line-height: 1.7;
+  }
+  .pills {
+    display: flex; flex-wrap: wrap; gap: 0.7rem;
+    margin-bottom: 2.5rem;
+  }
+  .pill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 0.55rem 1.1rem;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+    font-weight: 500;
+    transition: all 0.3s ease;
+  }
+  .pill:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    transform: translateY(-2px);
+  }
+  .cta {
+    display: inline-flex; align-items: center; gap: 0.6rem;
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    cursor: pointer;
+  }
+  .cta:hover { color: var(--accent); }
+  .cta .arrow { animation: bounce 2s infinite; }
+  .hero-actions {
+    display: flex; align-items: center; gap: 1.8rem;
+    flex-wrap: wrap;
+  }
+  .cta-github {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    padding: 0.6rem 1.2rem;
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    color: var(--text);
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: all 0.25s ease;
+  }
+  .cta-github:hover {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+    color: var(--accent);
+    transform: translateY(-2px);
+  }
+  @keyframes bounce { 0%,100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+
+  /* Hero photo */
+  .hero-photo-wrap {
+    display: flex; justify-content: center;
+    opacity: 0; transform: translateY(20px); animation: fadeUp 1s 0.4s ease forwards;
+  }
+  .hero-photo {
+    position: relative;
+    width: 320px; height: 320px;
+  }
+  .hero-photo::before {
+    content: ""; position: absolute; inset: -8px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, var(--accent), var(--accent-2), var(--accent));
+    animation: rotate 8s linear infinite;
+    opacity: 0.4;
+    filter: blur(2px);
+  }
+  @keyframes rotate { to { transform: rotate(360deg); } }
+  .hero-photo-inner {
+    position: relative;
+    width: 100%; height: 100%;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 2px solid var(--border-strong);
+    overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: var(--shadow);
+  }
+  .hero-photo-inner svg {
+    width: 60%; height: 60%;
+    color: var(--text-muted);
+  }
+  .hero-photo-inner img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+  }
+  .hero-photo-label {
+    position: absolute;
+    bottom: -10px; left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    padding: 0.4rem 0.9rem;
+    border-radius: 999px;
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  @keyframes fadeUp {
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ============ TIMELINE ============ */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+    margin-top: 1rem;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 7px; top: 8px; bottom: 8px;
+    width: 2px;
+    background: linear-gradient(180deg, var(--accent), var(--accent-2), transparent);
+  }
+  .tl-item {
+    position: relative;
+    padding-bottom: 2.5rem;
+    padding-left: 2rem;
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -2rem; top: 6px;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--accent);
+    box-shadow: 0 0 0 4px rgba(212,175,55,0.15);
+  }
+  .tl-item:last-child { padding-bottom: 0; }
+  .tl-date {
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.4rem;
+  }
+  .tl-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 0.2rem;
+  }
+  .tl-org { color: var(--text-dim); font-size: 0.95rem; }
+  .tl-sub {
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    margin-top: 0.4rem;
+    font-style: italic;
+    line-height: 1.5;
+  }
+  .tl-points {
+    list-style: none;
+    margin-top: 0.8rem;
+    padding: 0;
+  }
+  .tl-points li {
+    color: var(--text-dim);
+    font-size: 0.88rem;
+    line-height: 1.6;
+    padding-left: 1.1rem;
+    position: relative;
+    margin-bottom: 0.7rem;
+  }
+  .tl-points li::before {
+    content: "";
+    position: absolute;
+    left: 0; top: 0.6rem;
+    width: 5px; height: 5px;
+    border-radius: 50%;
+    background: var(--accent-2);
+  }
+  .tl-points strong { color: var(--text); font-weight: 600; }
+  .tl-points em { color: var(--accent); font-style: normal; font-size: 0.83rem; display: block; margin-top: 0.3rem; }
+
+  .parcours-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    margin-top: 1rem;
+  }
+  .parcours-col-title {
+    font-size: 1.15rem;
+    color: var(--text);
+    margin-bottom: 1.8rem;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .parcours-col-icon {
+    font-size: 1.3rem;
+  }
+
+  /* ============ PROJECTS ============ */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+  .project-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+    overflow: hidden;
+  }
+  .project-card::before {
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s ease;
+  }
+  .project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--border-strong);
+    background: var(--surface-hover);
+    box-shadow: var(--shadow);
+  }
+  .project-card:hover::before { transform: scaleX(1); }
+  .project-icon {
+    width: 48px; height: 48px;
+    border-radius: 12px;
+    background: var(--accent-soft);
+    border: 1px solid rgba(212,175,55,0.2);
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 1.2rem;
+    color: var(--accent);
+  }
+  .project-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  .project-context {
+    font-size: 0.82rem;
+    color: var(--accent-2);
+    font-weight: 500;
+    margin-bottom: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .project-desc {
+    color: var(--text-dim);
+    font-size: 0.93rem;
+    margin-bottom: 1.2rem;
+    line-height: 1.55;
+  }
+  .project-tags {
+    display: flex; flex-wrap: wrap; gap: 0.4rem;
+  }
+  .tag {
+    font-size: 0.72rem;
+    padding: 0.3rem 0.7rem;
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .project-more {
+    margin-top: 1.2rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border);
+    font-size: 0.82rem;
+    color: var(--accent);
+    font-weight: 600;
+    display: flex; align-items: center; gap: 0.4rem;
+    transition: gap 0.3s ease;
+  }
+  .project-card:hover .project-more { gap: 0.8rem; }
+
+  /* Modal */
+  .modal-backdrop {
+    position: fixed; inset: 0;
+    background: rgba(5, 8, 16, 0.85);
+    backdrop-filter: blur(8px);
+    z-index: 500;
+    display: none;
+    align-items: center; justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+  .modal-backdrop.active { display: flex; opacity: 1; }
+  .modal {
+    background: var(--bg-2);
+    border: 1px solid var(--border-strong);
+    border-radius: 20px;
+    max-width: 720px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 3rem;
+    position: relative;
+    transform: scale(0.96) translateY(10px);
+    transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(212,175,55,0.05);
+  }
+  .modal-backdrop.active .modal { transform: scale(1) translateY(0); }
+  .modal-close {
+    position: absolute;
+    top: 1rem; right: 1rem;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 36px; height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s ease;
+  }
+  .modal-close:hover { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+  .modal h3 { font-size: 1.6rem; margin-bottom: 0.3rem; }
+  .modal .modal-context {
+    font-size: 0.85rem;
+    color: var(--accent-2);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.5rem;
+  }
+  .modal-section { margin-bottom: 1.3rem; }
+  .modal-section h4 {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+  .modal-section p { color: var(--text-dim); line-height: 1.7; }
+
+  /* ============ SKILLS ============ */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+  .skill-cat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 1.8rem;
+  }
+  .skill-cat h3 {
+    font-size: 1.05rem;
+    margin-bottom: 1.3rem;
+    display: flex; align-items: center; gap: 0.6rem;
+  }
+  .skill-cat h3::before {
+    content: "";
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .skill-bar {
+    margin-bottom: 1rem;
+  }
+  .skill-bar:last-child { margin-bottom: 0; }
+  .skill-bar-label {
+    display: flex; justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+    color: var(--text-dim);
+  }
+  .skill-bar-track {
+    height: 6px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent-2));
+    border-radius: 3px;
+    width: 0;
+    transition: width 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  .skills-list {
+    display: flex;
+    flex-direction: column;
+  }
+  .skill-row {
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 2.5rem;
+    align-items: center;
+    padding: 1.8rem 0;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.3s ease;
+  }
+  .skill-row:hover { background: rgba(255,255,255,0.015); }
+  .skill-row:last-child { border-bottom: none; }
+  .skill-row-label {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
+    letter-spacing: 0.02em;
+    text-align: center;
+    padding: 0.7rem 1rem;
+    background: var(--accent-soft);
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 8px;
+    justify-self: start;
+    width: 100%;
+  }
+  .skill-row-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .skill-tags {
+    display: flex; flex-wrap: wrap; gap: 0.5rem;
+  }
+  .skill-tag {
+    font-size: 0.82rem;
+    padding: 0.45rem 0.9rem;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--text-dim);
+    font-weight: 500;
+    transition: all 0.25s ease;
+    cursor: default;
+  }
+  .skill-tag:hover {
+    border-color: var(--accent);
+    color: var(--text);
+    background: var(--accent-soft);
+    transform: translateY(-2px);
+  }
+  .skill-tag em {
+    font-style: normal;
+    color: var(--accent-2);
+    font-size: 0.72rem;
+    margin-left: 0.2rem;
+    opacity: 0.85;
+  }
+
+  /* ============ CERTIFICATIONS ============ */
+  .certs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+  .cert {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2rem;
+    text-align: center;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+  }
+  .cert:hover {
+    border-color: var(--accent);
+    transform: translateY(-4px);
+  }
+  .cert::after {
+    content: "";
+    position: absolute;
+    top: -50%; right: -50%;
+    width: 100%; height: 100%;
+    background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+    opacity: 0;
+    transition: opacity 0.4s ease;
+  }
+  .cert:hover::after { opacity: 1; }
+  .cert-badge {
+    width: 70px; height: 70px;
+    margin: 0 auto 1rem;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent), #b8941f);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 8px 24px rgba(212,175,55,0.25);
+    position: relative; z-index: 1;
+  }
+  .cert-badge svg { width: 36px; height: 36px; color: var(--bg); }
+  .cert-name {
+    font-family: 'Sora', sans-serif;
+    font-weight: 600;
+    font-size: 1.05rem;
+    margin-bottom: 0.4rem;
+    position: relative; z-index: 1;
+  }
+  .cert-score {
+    color: var(--accent-2);
+    font-weight: 600;
+    font-size: 1.4rem;
+    font-family: 'Sora', sans-serif;
+    position: relative; z-index: 1;
+  }
+  .cert-link {
+    margin-top: 0.9rem;
+    font-size: 0.78rem;
+    color: var(--accent);
+    font-weight: 500;
+    position: relative; z-index: 1;
+    opacity: 0.75;
+    transition: opacity 0.3s ease;
+  }
+  .cert:hover .cert-link { opacity: 1; }
+
+  /* ============ WHY ENSAI ============ */
+  .why-section {
+    background: linear-gradient(180deg, transparent, rgba(94,234,212,0.03));
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 6rem 0;
+    margin-top: 0;
+    position: relative;
+  }
+  .why-inner { max-width: var(--max); margin: 0 auto; padding: 0 2rem; }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .why-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 2.2rem;
+    position: relative;
+    transition: all 0.4s ease;
+  }
+  .why-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+  .why-num {
+    font-family: 'Sora', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid rgba(212, 175, 55, 0.35);
+    border-radius: 6px;
+    background: var(--accent-soft);
+  }
+  .why-card h3 {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+    color: var(--text);
+  }
+  .why-card p {
+    color: var(--text-dim);
+    font-size: 0.96rem;
+    line-height: 1.75;
+  }
+
+  /* ============ FOOTER ============ */
+  footer {
+    background: var(--bg-2);
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    position: relative; z-index: 1;
+  }
+  .footer-inner {
+    max-width: var(--max);
+    margin: 0 auto;
+    text-align: center;
+  }
+  .footer-links {
+    display: flex; justify-content: center; gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+  .footer-link {
+    color: var(--text-dim);
+    font-size: 0.95rem;
+    display: flex; align-items: center; gap: 0.5rem;
+    transition: color 0.3s ease;
+  }
+  .footer-link:hover { color: var(--accent); }
+  .footer-link svg { width: 18px; height: 18px; }
+  .easter-egg {
+    display: inline-block;
+    position: relative;
+    cursor: help;
+    color: var(--accent);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.78rem;
+    margin-left: 0.5rem;
+    opacity: 0.6;
+    transition: opacity 0.3s ease;
+  }
+  .easter-egg:hover { opacity: 1; }
+  .easter-egg::after {
+    content: attr(data-tip);
+    position: absolute;
+    bottom: 130%; left: 50%;
+    transform: translateX(-50%);
+    background: var(--surface);
+    color: var(--text);
+    padding: 0.5rem 0.9rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    white-space: nowrap;
+    border: 1px solid var(--border-strong);
+    opacity: 0; pointer-events: none;
+    transition: opacity 0.3s ease;
+  }
+  .easter-egg:hover::after { opacity: 1; }
+
+  /* ============ REVEAL ANIMATIONS ============ */
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  .reveal-left { transform: translateX(-30px); }
+  .reveal-left.visible { transform: translateX(0); }
+  .reveal-right { transform: translateX(30px); }
+  .reveal-right.visible { transform: translateX(0); }
+
+  /* ============ RESPONSIVE ============ */
+  @media (max-width: 900px) {
+    .nav-links { display: none; }
+    .hero-grid { grid-template-columns: 1fr; gap: 2rem; text-align: center; }
+    .hero-photo { width: 240px; height: 240px; }
+    .pills { justify-content: center; }
+    .section { padding: 5rem 1.2rem 2rem; }
+    .hero { padding: var(--nav-h) 1.2rem 2rem; }
+    .why-section { padding: 5rem 0 3rem; }
+    .why-inner { padding: 0 1.2rem; }
+    .parcours-grid { grid-template-columns: 1fr; gap: 3rem; }
+    .skill-row { grid-template-columns: 1fr; gap: 0.8rem; }
+    .section-label { font-size: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scroll-progress" id="progress"></div>
+
+<button class="exit-present" onclick="togglePresent()">Quitter mode présentation</button>
+
+<!-- ============ NAV ============ -->
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="logo">
+      <div class="logo-mark">HT</div>
+      <span>Hana Talbi</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#parcours">Parcours</a></li>
+      <li><a href="#projets">Projets</a></li>
+      <li><a href="#competences">Compétences</a></li>
+      <li><a href="#certifications">Certifications</a></li>
+      <li><a href="#ensai">ENSAI</a></li>
+    </ul>
+    <div class="nav-cta">
+      <button class="btn-present" onclick="togglePresent()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        Mode présentation
+      </button>
+    </div>
+  </div>
+</nav>
+
+<!-- ============ HERO ============ -->
+<header class="hero" id="hero">
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="hero-tag">
+        <span class="dot"></span>
+        Candidate MS ENSAI 2026
+      </div>
+      <h1>Hana Talbi<br><span class="accent">Data Scientist.</span></h1>
+      <p class="hero-sub">M2 MoSEF · Paris 1 Panthéon-Sorbonne<br>Alternante BPCE Financement · Direction Marketing &amp; Data Client</p>
+      <div class="pills">
+        <span class="pill">Python</span>
+        <span class="pill">SQL</span>
+        <span class="pill">SAS</span>
+        <span class="pill">Machine Learning</span>
+        <span class="pill">NLP</span>
+        <span class="pill">Dataiku</span>
+        <span class="pill">Azure</span>
+        <span class="pill">Power BI</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#parcours" class="cta">
+          Découvrir mon parcours
+          <span class="arrow">↓</span>
+        </a>
+        <a href="https://github.com/HanaT-DS" target="_blank" rel="noopener" class="cta-github">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.49-1.11-1.49-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.4 9.4 0 0112 6.84c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49C19.14 20.62 22 16.78 22 12.25 22 6.58 17.52 2 12 2z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+    <div class="hero-photo-wrap">
+      <div class="hero-photo" id="heroPhoto">
+        <div class="hero-photo-inner">
+          <img src="photo.jpg" alt="Hana Talbi" />
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- ============ PARCOURS ============ -->
+<section class="section" id="parcours">
+  <div class="reveal section-head">
+    <span class="section-label">Parcours</span>
+  </div>
+
+  <div class="parcours-grid">
+    <!-- Colonne expériences -->
+    <div class="reveal">
+      <h3 class="parcours-col-title">Expériences professionnelles</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">Sept 2025 · Août 2026</div>
+          <div class="tl-title">Alternante Data Scientist</div>
+          <div class="tl-org">BPCE Financement · Direction Marketing et Data Client</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Mai · Août 2025</div>
+          <div class="tl-title">Stagiaire Data Scientist</div>
+          <div class="tl-org">Groupe RAJA · Direction Marketing</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">Avril · Mai 2024</div>
+          <div class="tl-title">Stage de recherche en Analyse de Données</div>
+          <div class="tl-org">Laboratoire Sociétés &amp; Humanités · UPHF</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Colonne formation -->
+    <div class="reveal">
+      <h3 class="parcours-col-title">Parcours académique</h3>
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-date">2025 · 2026</div>
+          <div class="tl-title">Master 2 MoSEF · Modélisations Statistiques, Économiques et Financières</div>
+          <div class="tl-org">Université Paris 1 Panthéon-Sorbonne</div>
+          <p class="tl-sub">NLP, Deep Learning, Finance Quantitative, Cloud Data Engineering (Azure, Spark), Web Scraping &amp; API, CRM Analytics</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2024 · 2025</div>
+          <div class="tl-title">Master 1 Économétrie et Statistiques</div>
+          <div class="tl-org">Université Paris 1 Panthéon-Sorbonne</div>
+          <p class="tl-sub">Machine Learning, Séries temporelles, Économétrie financière et gestion du risque, Microéconométrie des modèles qualitatifs</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2023 · 2024</div>
+          <div class="tl-title">Licence 3 Économie</div>
+          <div class="tl-org">Université Polytechnique Hauts-de-France (UPHF)</div>
+          <p class="tl-sub">Analyse de données, Économétrie appliquée, Analyse financière</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2022 · 2023</div>
+          <div class="tl-title">1ère année · Programme Grande École</div>
+          <div class="tl-org">École des Hautes Études Commerciales (EHEC)</div>
+          <p class="tl-sub">Recherche opérationnelle, Statistiques inférentielles, Mathématiques financières</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2020 · 2022</div>
+          <div class="tl-title">Classe préparatoire ECG</div>
+          <div class="tl-org">École des Hautes Études Commerciales (EHEC)</div>
+          <p class="tl-sub">Analyse mathématique, Algèbre, Statistiques et probabilités</p>
+        </div>
+        <div class="tl-item">
+          <div class="tl-date">2019 · 2020</div>
+          <div class="tl-title">Baccalauréat série Mathématiques</div>
+          <div class="tl-org">Mention Très Bien</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJETS ============ -->
+<section class="section" id="projets">
+  <div class="reveal section-head">
+    <span class="section-label">Projets clés</span>
+    <p class="section-hint">Cliquez sur une carte pour le détail.</p>
+  </div>
+  <div class="projects-grid" id="projects-grid">
+    <!-- cards injected by JS -->
+  </div>
+</section>
+
+<!-- ============ COMPÉTENCES ============ -->
+<section class="section" id="competences">
+  <div class="reveal section-head">
+    <span class="section-label">Compétences</span>
+  </div>
+  <div class="skills-list">
+    <div class="skill-row reveal">
+      <div class="skill-row-label">Langages &amp; Environnement</div>
+      <div class="skill-row-tags">
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">SAS</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">GitHub Actions</span>
+        <span class="skill-tag">CI/CD</span>
+        <span class="skill-tag">Docker</span>
+        <span class="skill-tag">Bash / Linux</span>
+      </div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-row-label">Machine Learning &amp; IA</div>
+      <div class="skill-row-tags">
+        <span class="skill-tag">Classification</span>
+        <span class="skill-tag">Régression</span>
+        <span class="skill-tag">Clustering</span>
+        <span class="skill-tag">Séries temporelles</span>
+        <span class="skill-tag">Deep Learning</span>
+        <span class="skill-tag">NLP</span>
+        <span class="skill-tag">Computer Vision</span>
+        <span class="skill-tag">LLM &amp; RAG</span>
+        <span class="skill-tag">LangChain</span>
+        <span class="skill-tag">FAISS / ChromaDB</span>
+        <span class="skill-tag">Agents (MCP)</span>
+        <span class="skill-tag">Prompt Engineering</span>
+      </div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-row-label">Cloud &amp; MLOps</div>
+      <div class="skill-row-tags">
+        <span class="skill-tag">Microsoft Azure</span>
+        <span class="skill-tag">GCP (Vertex AI, BigQuery)</span>
+        <span class="skill-tag">AWS (Bedrock, S3, Lambda)</span>
+        <span class="skill-tag">Dataiku DSS</span>
+        <span class="skill-tag">Microsoft Fabric</span>
+        <span class="skill-tag">PySpark</span>
+        <span class="skill-tag">Hadoop</span>
+      </div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-row-label">Visualisation &amp; BI</div>
+      <div class="skill-row-tags">
+        <span class="skill-tag">Power BI (DAX)</span>
+        <span class="skill-tag">Streamlit</span>
+        <span class="skill-tag">Dash</span>
+        <span class="skill-tag">Excel</span>
+      </div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-row-label">Soft Skills</div>
+      <div class="skill-row-tags">
+        <span class="skill-tag">Data Storytelling</span>
+        <span class="skill-tag">Esprit d'analyse &amp; synthèse</span>
+        <span class="skill-tag">Méthodologie Agile</span>
+        <span class="skill-tag">Travail en équipe</span>
+      </div>
+    </div>
+    <div class="skill-row reveal">
+      <div class="skill-row-label">Langues</div>
+      <div class="skill-row-tags">
+        <span class="skill-tag">Français <em>· Maternel</em></span>
+        <span class="skill-tag">Anglais <em>· C1 (TOEIC 940/990)</em></span>
+        <span class="skill-tag">Arabe <em>· Maternel</em></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATIONS ============ -->
+<section class="section" id="certifications">
+  <div class="reveal section-head">
+    <span class="section-label">Certifications</span>
+  </div>
+  <div class="certs-grid">
+    <a href="https://www.credly.com/badges/22f58627-b41a-4fb1-9aee-173fba26c06a" target="_blank" rel="noopener" class="cert reveal">
+      <div class="cert-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 15l-3.5 2 1-4-3-2.5 4-.5L12 6l1.5 4 4 .5-3 2.5 1 4z"/></svg>
+      </div>
+      <div class="cert-name">SAS Base Programming</div>
+      <div class="cert-score">974 / 1000</div>
+      <div class="cert-link">Vérifier sur Credly →</div>
+    </a>
+    <a href="https://www.credly.com/badges/7f11a188-fdae-455f-8d0a-ca8fc2a5b92f" target="_blank" rel="noopener" class="cert reveal">
+      <div class="cert-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+      </div>
+      <div class="cert-name">Microsoft Azure AZ-900</div>
+      <div class="cert-score">942 / 1000</div>
+      <div class="cert-link">Vérifier sur Credly →</div>
+    </a>
+    <div class="cert reveal">
+      <div class="cert-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/></svg>
+      </div>
+      <div class="cert-name">TOEIC · Anglais C1</div>
+      <div class="cert-score">940 / 990</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ POURQUOI ENSAI ============ -->
+<section class="why-section" id="ensai">
+  <div class="why-inner">
+    <div class="reveal section-head">
+      <span class="section-label">Pourquoi le MS ENSAI</span>
+    </div>
+    <div class="why-grid">
+      <div class="why-card reveal">
+        <div class="why-num">01</div>
+        <h3>Spécialisation</h3>
+        <p>Après deux expériences en Direction Marketing et Data Client, je veux approfondir ma spécialisation en connaissance client avec une formation qui allie rigueur statistique et applicatifs métier.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">02</div>
+        <h3>Complémentarité</h3>
+        <p>Le MS apporte ce que mon M2 généraliste ne couvre pas : scoring avancé, régression bayésienne, économétrie spatiale, stratégie marketing, et le cadrage RGPD appliqué.</p>
+      </div>
+      <div class="why-card reveal">
+        <div class="why-num">03</div>
+        <h3>Ambition</h3>
+        <p>Mon objectif : devenir l'experte qui fait le lien entre la donnée et la décision marketing client, dans le secteur financier ou le conseil.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-links">
+      <a href="mailto:hanaatalbi2003@gmail.com" class="footer-link">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+        hanaatalbi2003@gmail.com
+      </a>
+      <a href="https://www.linkedin.com/in/hanaa-talbi-704bbb207/" target="_blank" rel="noopener" class="footer-link">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14zM8.5 18v-8H6v8h2.5zM7.25 8.8a1.45 1.45 0 100-2.9 1.45 1.45 0 000 2.9zM18 18v-4.4c0-2.4-1.3-3.5-3-3.5-1.4 0-2 .8-2.4 1.4V10H10v8h2.6v-4.5c0-1.2.2-2.3 1.7-2.3 1.4 0 1.4 1.3 1.4 2.4V18H18z"/></svg>
+        LinkedIn
+      </a>
+      <a href="https://github.com/HanaT-DS" class="footer-link" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.09.68-.22.68-.49 0-.24-.01-.88-.01-1.73-2.78.62-3.37-1.36-3.37-1.36-.45-1.18-1.11-1.49-1.11-1.49-.91-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.06 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.3.1-2.71 0 0 .84-.27 2.75 1.05A9.4 9.4 0 0112 6.84c.85 0 1.71.12 2.51.34 1.91-1.32 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.81 0 .27.18.59.69.49C19.14 20.62 22 16.78 22 12.25 22 6.58 17.52 2 12 2z"/></svg>
+        github.com/HanaT-DS
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- ============ MODAL ============ -->
+<div class="modal-backdrop" id="modal-backdrop">
+  <div class="modal" id="modal-content">
+    <button class="modal-close" onclick="closeModal()">×</button>
+  </div>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const projects = [
+  {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 4 5-5"/></svg>',
+    title: "Score d'appétence CMA",
+    context: "BPCE Financement · Campagnes marketing",
+    desc: "Modélisation et déploiement d'un score prédictif estimant la probabilité qu'un client demande une augmentation de son Crédit Maximum Autorisé dans les 30 jours suivant une campagne.",
+    full: "Modélisation et déploiement d'un score prédictif estimant la probabilité qu'un client demande une augmentation de son Crédit Maximum Autorisé dans les 30 jours suivant une campagne. Modèle déployé sur Dataiku, destiné à être poussé sur Notify (CRM) pour le ciblage opérationnel.",
+    impact: "Affinage du ciblage marketing, réduction des coûts de campagne, amélioration du taux de transformation.",
+    stack: "Python, Dataiku, SQL",
+    tags: ["Scoring prédictif", "Classification", "Marketing client"]
+  },
+  {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>',
+    title: "Étude Recouvrement Amiable",
+    context: "BPCE Financement · Recouvrement",
+    desc: "Étude complète des parcours clients en recouvrement amiable. Analyse comportementale, segmentation générationnelle et audit omnicanal pour mesurer la performance des dispositifs de relance.",
+    full: "Étude complète des parcours clients en recouvrement amiable. Analyse comportementale, segmentation générationnelle et audit omnicanal (appels, SMS, e-mails) pour mesurer la performance des dispositifs de relance et identifier les déséquilibres de contact (sur-sollicitations / sous-sollicitations).",
+    impact: "Optimisation de la stratégie de recouvrement, préparation d'un score de contactabilité.",
+    stack: "Python, SQL, Power BI",
+    tags: ["Analyse comportementale", "Segmentation", "Audit omnicanal"]
+  },
+  {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/><path d="M3 12c0 1.66 4 3 9 3s9-1.34 9-3"/></svg>',
+    title: "Migration SAS → Microsoft Fabric",
+    context: "Groupe RAJA · Migration Data",
+    desc: "Migration des programmes SAS et dashboards Power BI vers Microsoft Fabric. Définition de parcours personnalisés pour les prospects internes inter-filiales.",
+    full: "Migration des programmes SAS et dashboards Power BI vers Microsoft Fabric, dans le cadre d'un changement d'ERP et d'une centralisation inter-filiales. En parallèle, définition de parcours personnalisés pour les prospects internes : analyse, segmentation et présentation des insights aux équipes métier.",
+    impact: "Centralisation de la donnée multi-filiales, modernisation de la stack analytique.",
+    stack: "SAS, Power BI, Microsoft Fabric, SQL",
+    tags: ["Migration", "Data Engineering", "Segmentation prospects"]
+  },
+  {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h2M11 9h2M15 9h2M7 13h2M11 13h6M7 17h10"/></svg>',
+    title: "Solveur de CAPTCHA automatisé",
+    context: "Projet académique · Computer Vision",
+    desc: "Solveur automatique de CAPTCHA texte basé sur YOLOv8 pour la détection de caractères, avec fallback Gemini Vision, orchestré par Playwright et exposé via une API FastAPI.",
+    full: "Solveur automatique de CAPTCHA texte combinant deux approches : un modèle YOLOv8 entraîné pour détecter et classifier les caractères, et un fallback sur Gemini Vision pour les cas complexes. L'ensemble est orchestré par Playwright pour la navigation web et exposé sous forme d'API REST via FastAPI. Démo live déployée.",
+    impact: "Précision de 98% sur le jeu de test, architecture modulaire et déployable en production.",
+    stack: "Python, YOLOv8, Gemini API, Playwright, FastAPI",
+    tags: ["Computer Vision", "Deep Learning", "API"]
+  },
+  {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
+    title: "Dashboard Logistique LogistXup",
+    context: "Projet académique · Supply Chain",
+    desc: "Dashboard interactif pour l'analyse de la supply chain e-commerce : KPIs logistiques, visualisations dynamiques et conteneurisation Docker pour un déploiement reproductible.",
+    full: "Application web interactive développée avec Streamlit pour le suivi des KPIs logistiques d'une activité e-commerce (LogistXup) : visualisation des flux, performance des entrepôts, suivi des délais et analyses comparatives. L'application est entièrement conteneurisée avec Docker pour garantir un déploiement reproductible et portable.",
+    impact: "Outil de pilotage opérationnel prêt à déployer, indépendant de l'environnement local.",
+    stack: "Python, Streamlit, Docker, Pandas, Plotly",
+    tags: ["Dashboard", "Supply Chain", "DevOps"]
+  },
+  {
+    icon: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L3 7v6c0 5 4 9 9 10 5-1 9-5 9-10V7l-9-5z"/></svg>',
+    title: "Modèle de Probabilité de Défaut (Bâle II/III)",
+    context: "Projet académique · Risque de crédit",
+    desc: "Modélisation de la probabilité de défaut dans le cadre réglementaire Bâle II/III.",
+    full: "Modélisation de la probabilité de défaut dans le cadre réglementaire Bâle II/III. Construction d'un modèle de scoring crédit, validation statistique et conformité aux exigences réglementaires bancaires.",
+    impact: "Maîtrise des modèles de risque utilisés en banque réglementée.",
+    stack: "Python, R, SAS",
+    tags: ["Risque de crédit", "Régression logistique", "Réglementation bancaire"]
+  }
+];
+
+/* ============ INJECT PROJECT CARDS ============ */
+const grid = document.getElementById('projects-grid');
+projects.forEach((p, i) => {
+  const card = document.createElement('div');
+  card.className = 'project-card reveal';
+  card.style.transitionDelay = (i * 0.08) + 's';
+  card.innerHTML = `
+    <div class="project-icon">${p.icon}</div>
+    <div class="project-context">${p.context}</div>
+    <div class="project-title">${p.title}</div>
+    <div class="project-desc">${p.desc}</div>
+    <div class="project-tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    <div class="project-more">Voir le détail →</div>
+  `;
+  card.addEventListener('click', () => openModal(p));
+  grid.appendChild(card);
+});
+
+/* ============ MODAL ============ */
+const backdrop = document.getElementById('modal-backdrop');
+const modalContent = document.getElementById('modal-content');
+function openModal(p) {
+  modalContent.innerHTML = `
+    <button class="modal-close" onclick="closeModal()">×</button>
+    <div class="modal-context">${p.context}</div>
+    <h3>${p.title}</h3>
+    <div class="modal-section">
+      <h4>Description</h4>
+      <p>${p.full}</p>
+    </div>
+    <div class="modal-section">
+      <h4>Impact</h4>
+      <p>${p.impact}</p>
+    </div>
+    <div class="modal-section">
+      <h4>Stack technique</h4>
+      <p>${p.stack}</p>
+    </div>
+    <div class="project-tags">${p.tags.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+  `;
+  backdrop.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  backdrop.classList.remove('active');
+  document.body.style.overflow = '';
+}
+backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+
+/* ============ SCROLL PROGRESS ============ */
+const progress = document.getElementById('progress');
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const scrolled = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  progress.style.width = scrolled + '%';
+});
+
+/* ============ PARALLAX HERO ============ */
+const heroPhoto = document.getElementById('heroPhoto');
+window.addEventListener('scroll', () => {
+  const y = window.scrollY;
+  if (y < 800 && heroPhoto) {
+    heroPhoto.style.transform = `translateY(${y * 0.15}px)`;
+  }
+});
+
+/* ============ REVEAL ON SCROLL ============ */
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      // Animate skill bars when they appear
+      const bars = entry.target.querySelectorAll('.skill-bar-fill');
+      bars.forEach(bar => {
+        bar.style.width = bar.dataset.level + '%';
+      });
+    }
+  });
+}, { threshold: 0.15 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+/* ============ PRESENTATION MODE ============ */
+function togglePresent() {
+  document.body.classList.toggle('present-mode');
+}
+
+/* ============ EASTER EGG (console) ============ */
+console.log('%c👋 Bonjour ENSAI !', 'font-size:20px; color:#d4af37; font-weight:bold;');
+console.log('%cR² = 0.99 · corrélation quasi parfaite entre cette candidature et le MS Connaissance Client.', 'color:#5eead4; font-style:italic;');
+</script>
+
+</body>
+</html>
